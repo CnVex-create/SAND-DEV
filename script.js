@@ -40,3 +40,18 @@ const sectionObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: "-35% 0px -55%", threshold: 0 });
 
 sections.forEach((section) => sectionObserver.observe(section));
+
+document.querySelectorAll(".copy-code").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const code = document.getElementById(button.dataset.copyTarget);
+    const status = button.closest(".code-window")?.querySelector(".copy-status");
+    if (!code || !status) return;
+
+    try {
+      await navigator.clipboard.writeText(code.textContent.trim());
+      status.textContent = "تم نسخ المثال البرمجي.";
+    } catch (error) {
+      status.textContent = "تعذر النسخ تلقائيًا. حدد الكود وانسخه يدويًا.";
+    }
+  });
+});

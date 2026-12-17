@@ -11,7 +11,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { overflow-x: clip; scroll-behavior: smooth; }
 body {
   margin: 0;
   overflow-x: hidden;
@@ -31,8 +31,8 @@ button { font: inherit; }
   pointer-events: none;
   opacity: .12;
 }
-.ambient-one { width: 480px; height: 480px; background: #aaca31; top: -250px; left: -220px; }
-.ambient-two { width: 360px; height: 360px; background: #6367ff; top: 420px; right: -300px; }
+.ambient-one { width: 480px; height: 480px; background: #aaca31; top: -250px; left: 0; }
+.ambient-two { width: 360px; height: 360px; background: #6367ff; top: 420px; right: 0; }
 
 .site-header {
   height: 86px;
@@ -233,6 +233,67 @@ button { font: inherit; }
 .browser-content small { color: #b9cd74; font-family: "Manrope", sans-serif; letter-spacing: 3px; }
 .browser-content strong { margin-top: 12px; font-family: "Manrope", sans-serif; font-size: 34px; line-height: 1.05; }
 
+.solutions { background: radial-gradient(ellipse at 82% 25%, rgba(84, 105, 35, .11), transparent 38%), #0a0c11; border-bottom: 1px solid rgba(255,255,255,.05); }
+.solutions .section-heading { align-items: end; }
+.solutions .section-heading h2 { line-height: 1.35; }
+.solution-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.solution-card {
+  min-height: 270px; padding: 26px; border: 1px solid var(--line); border-radius: 12px;
+  background: linear-gradient(145deg, rgba(255,255,255,.025), rgba(255,255,255,.005));
+  transition: transform .3s ease, border-color .3s ease, background .3s ease;
+}
+.solution-card:hover { transform: translateY(-5px); border-color: rgba(214,255,63,.32); }
+.solution-featured { background: linear-gradient(145deg, rgba(214,255,63,.08), rgba(255,255,255,.012)); }
+.solution-top { display: flex; justify-content: space-between; align-items: center; }
+.solution-icon {
+  width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid rgba(214,255,63,.22);
+  border-radius: 10px; color: var(--accent); font-family: monospace; font-size: 19px; font-weight: 700;
+}
+.solution-tag { color: #777e88; font: 700 9px "Manrope", sans-serif; letter-spacing: 1.15px; }
+.solution-card h3 { margin: 25px 0 8px; font-size: 19px; }
+.solution-card p { min-height: 73px; margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+.solution-link { display: inline-flex; align-items: center; gap: 10px; color: #e6e9ee; font-size: 12px; font-weight: 800; }
+.solution-link span { color: var(--accent); font-size: 18px; }
+.api-demo {
+  display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 42px;
+  margin-top: 22px; padding: 34px; border: 1px solid var(--line); border-radius: 14px;
+  background: linear-gradient(120deg, rgba(214,255,63,.035), rgba(255,255,255,.015));
+}
+.api-demo-copy h3 { margin: 11px 0; font-size: 23px; line-height: 1.5; }
+.api-demo-copy p { margin: 0 0 22px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+.telegram-cta { min-height: 44px; display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: 12px; font-weight: 800; }
+.telegram-cta svg, .telegram-button svg { width: 20px; height: 20px; fill: currentColor; }
+.code-window { min-width: 0; max-width: 100%; overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; background: #090b10; }
+.code-header { height: 45px; display: flex; align-items: center; gap: 13px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+.code-header > span { display: flex; gap: 5px; }
+.code-header i { width: 7px; height: 7px; border-radius: 50%; background: #50545c; }
+.code-header i:first-child { background: #e67973; }
+.code-header i:nth-child(2) { background: #e7c56e; }
+.code-header i:nth-child(3) { background: #83b879; }
+.code-header small { margin-right: auto; color: #9298a3; font: 11px "Segoe UI", sans-serif; }
+.copy-code { padding: 6px 10px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: #c9cdd5; cursor: pointer; font-size: 10px; }
+.copy-code:hover { border-color: rgba(214,255,63,.4); color: var(--accent); }
+.code-window pre { max-width: 100%; overflow-x: auto; margin: 0; padding: 19px; color: #d3ddc2; font: 12px/1.75 ui-monospace, SFMono-Regular, Consolas, monospace; text-align: left; }
+.code-window code { font: inherit; }
+.copy-status { min-height: 18px; margin: -8px 19px 8px; color: var(--accent); font-size: 11px; }
+.telegram-direct {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  margin-top: 22px; padding: 24px 28px; border: 1px solid rgba(214,255,63,.17);
+  border-radius: 12px; background: rgba(214,255,63,.035);
+}
+.telegram-direct h3 { margin: 5px 0 0; font-size: 19px; }
+.telegram-buttons { display: flex; gap: 12px; }
+.telegram-button {
+  min-width: 190px; min-height: 62px; display: flex; align-items: center; gap: 12px;
+  padding: 10px 15px; border: 1px solid var(--line); border-radius: 9px;
+  background: rgba(255,255,255,.025); transition: .25s;
+}
+.telegram-button:hover { border-color: rgba(214,255,63,.4); transform: translateY(-2px); }
+.telegram-button svg { color: var(--accent); }
+.telegram-button small, .telegram-button strong { display: block; }
+.telegram-button small { margin-bottom: 2px; color: #9298a3; font-size: 10px; }
+.telegram-button strong { color: #f0f2f5; font: 700 12px "Segoe UI", sans-serif; }
+
 .process { padding-bottom: 130px; }
 .process-line { display: grid; grid-template-columns: repeat(4,1fr); position: relative; direction: rtl; }
 .process-line::before { content: ""; position: absolute; height: 1px; right: 0; left: 0; top: 47px; background: linear-gradient(90deg, var(--accent) 0 12%, var(--line) 12% 100%); }
@@ -284,6 +345,9 @@ button { font: inherit; }
   .orbit-one { width: 390px; height: 390px; }
   .orbit-two { width: 310px; height: 310px; }
   .work-grid { grid-template-columns: 1fr 1fr; }
+  .solution-grid { grid-template-columns: 1fr 1fr; }
+  .solution-card:last-child { grid-column: 1 / -1; }
+  .api-demo { grid-template-columns: 1fr; gap: 25px; }
   .project-art { height: 340px; }
   .art-word { font-size: 54px; }
   .phone-left { right: 35%; }
@@ -299,6 +363,7 @@ button { font: inherit; }
   .hero h1 { font-size: clamp(46px, 15vw, 64px); letter-spacing: -3px; }
   .hero-copy > p { max-width: 440px; font-size: 16px; }
   .hero-visual { height: 430px; margin-top: 10px; }
+  .hero-visual::before { width: min(500px, calc(100vw - 32px)); height: min(500px, calc(100vw - 32px)); }
   .showcase-card { width: min(410px, calc(100vw - 60px)); height: 290px; transform: perspective(1100px) rotateY(-4deg); }
   .mini-content { height: 204px; }
   .mini-content h3 { font-size: 28px; }
@@ -315,6 +380,11 @@ button { font: inherit; }
   .service-card { min-height: 280px; }
   .service-card p { min-height: 0; }
   .work-grid { grid-template-columns: 1fr; }
+  .solution-grid { grid-template-columns: 1fr; }
+  .solution-card:last-child { grid-column: auto; }
+  .telegram-direct { align-items: stretch; flex-direction: column; padding: 22px; }
+  .telegram-buttons { flex-direction: column; }
+  .telegram-button { width: 100%; }
   .project-art { height: 390px; }
   .process-line { grid-template-columns: 1fr 1fr; gap: 38px 20px; }
   .process-line::before { display: none; }
@@ -360,6 +430,9 @@ button { font: inherit; }
   .process-step p { max-width: 300px; }
   .cta { padding: 38px 25px; }
   .cta h2 { font-size: 33px; }
+  .api-demo { padding: 23px 16px; }
+  .api-demo-copy h3 { font-size: 20px; }
+  .code-window pre { font-size: 10px; padding: 14px; }
   .cta .button { width: 100%; }
   .footer-bottom { height: 80px; align-items: flex-start; flex-direction: column-reverse; justify-content: center; gap: 6px; direction: rtl; }
 }

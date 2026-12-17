@@ -32,11 +32,12 @@
         <a class="active" href="#top">الرئيسية</a>
         <a href="#services">الخدمات</a>
         <a href="#work">أعمالنا</a>
+        <a href="#solutions">المشاريع وواجهات API</a>
         <a href="#process">الطريقة</a>
         <a href="#contact">تواصل معنا</a>
       </div>
 
-      <a class="nav-cta" href="https://t.me/CnVex" target="_blank" rel="noopener">
+      <a class="nav-cta" href="https://t.me/CnVex">
         <span>ابدأ مشروعك</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8m-3-3 3 3-3 3"/></svg>
       </a>
@@ -54,7 +55,7 @@
         <h1>نجعل أفكارك<br><em>تنبض بالحياة.</em></h1>
         <p>نصمم ونطوّر تجارب رقمية مميزة تجمع بين الجمال، السرعة، والنتائج الواقعية.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="https://t.me/CnVex" target="_blank" rel="noopener">
+          <a class="button button-primary" href="https://t.me/CnVex">
             تحدث معنا
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
           </a>
@@ -163,7 +164,7 @@
             <span class="section-label">مختاراتنا</span>
             <h2>مشاريع نفخر بها</h2>
           </div>
-          <a class="text-link" href="https://t.me/CnVexextra" target="_blank" rel="noopener">شاهد المزيد <span>←</span></a>
+          <a class="text-link" href="https://t.me/CnVexextra">شاهد المزيد <span>←</span></a>
         </div>
         <div class="work-grid">
           <article class="project-card project-large reveal">
@@ -189,6 +190,83 @@
               <b>↗</b>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="solutions section" id="solutions">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <span class="section-label">CnVex Lab</span>
+            <h2>مشاريع، APIs وبوتات<br>جاهزة للانطلاق</h2>
+          </div>
+          <p>حلول عملية للمطورين وأصحاب المشاريع: تطوير بوتات تيليجرام، ربط الخدمات عبر API، وأمثلة كود تساعدك تبدأ بسرعة.</p>
+        </div>
+        <div class="solution-grid">
+          <article class="solution-card reveal">
+            <div class="solution-top"><span class="solution-icon">⌘</span><span class="solution-tag">TELEGRAM</span></div>
+            <h3>بوتات تيليجرام مخصصة</h3>
+            <p>بوتات للردود الآلية، إدارة المجتمعات، التنبيهات، وأتمتة المهام حسب احتياج مشروعك.</p>
+            <a class="solution-link" href="https://t.me/CnVex">اطلب بوتك <span>←</span></a>
+          </article>
+          <article class="solution-card solution-featured reveal">
+            <div class="solution-top"><span class="solution-icon">{ }</span><span class="solution-tag">API & INTEGRATIONS</span></div>
+            <h3>واجهات API وتكاملات</h3>
+            <p>ربط Telegram Bot API مع موقعك أو خدمتك، وبناء endpoints لتبادل البيانات بسلاسة.</p>
+            <a class="solution-link" href="https://t.me/CnVex">ناقش التكامل <span>←</span></a>
+          </article>
+          <article class="solution-card reveal">
+            <div class="solution-top"><span class="solution-icon">↗</span><span class="solution-tag">PROJECTS</span></div>
+            <h3>مشاريع وأكواد جاهزة</h3>
+            <p>نماذج برمجية ومشاريع عملية قابلة للتطوير، مع تحديثات ومشاركات جديدة على القناة.</p>
+            <a class="solution-link" href="https://t.me/CnVexextra">تصفح القناة <span>←</span></a>
+          </article>
+        </div>
+
+        <div class="api-demo reveal">
+          <div class="api-demo-copy">
+            <span class="section-label">مثال سريع</span>
+            <h3>ارسل رسالة عبر Telegram Bot API</h3>
+            <p>بداية بسيطة باستخدام Python. أنشئ رمز البوت عبر BotFather وخزّنه في متغير بيئة، ولا تضعه داخل الكود المنشور.</p>
+            <a class="telegram-cta" href="https://t.me/CnVexextra">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 18.2 20c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.8-8c.4-.4-.1-.6-.6-.2L7.2 14l-4.6-1.4c-1-.3-1-1 .2-1.5L20.6 4c.8-.3 1.4.2.9 1.5Z"/></svg>
+              شوف الأكواد والمشاريع
+            </a>
+          </div>
+          <div class="code-window" dir="ltr">
+            <div class="code-header"><span><i></i><i></i><i></i></span><small>send_message.py</small><button type="button" class="copy-code" data-copy-target="telegram-example">نسخ الكود</button></div>
+            <pre><code id="telegram-example">import os
+import requests
+
+token = os.environ["BOT_TOKEN"]
+chat_id = "YOUR_CHAT_ID"
+
+response = requests.post(
+    f"https://api.telegram.org/bot{token}/sendMessage",
+    json={"chat_id": chat_id, "text": "Hello from CnVex"},
+    timeout=10,
+)
+response.raise_for_status()</code></pre>
+            <p class="copy-status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="telegram-direct reveal" aria-label="روابط تيليجرام المباشرة">
+          <div>
+            <span class="section-label">تواصل مباشرة</span>
+            <h3>اختر وجهتك على تيليجرام</h3>
+          </div>
+          <div class="telegram-buttons">
+            <a class="telegram-button" href="https://t.me/CnVex">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 18.2 20c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.8-8c.4-.4-.1-.6-.6-.2L7.2 14l-4.6-1.4c-1-.3-1-1 .2-1.5L20.6 4c.8-.3 1.4.2.9 1.5Z"/></svg>
+              <span><small>حساب المطور</small><strong>@CnVex</strong></span>
+            </a>
+            <a class="telegram-button channel-button" href="https://t.me/CnVexextra">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 18.2 20c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.8-8c.4-.4-.1-.6-.6-.2L7.2 14l-4.6-1.4c-1-.3-1-1 .2-1.5L20.6 4c.8-.3 1.4.2.9 1.5Z"/></svg>
+              <span><small>قناة المشاريع</small><strong>@CnVexextra</strong></span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -226,7 +304,7 @@
         <span class="section-label">لنتحدث عن مشروعك</span>
         <h2>هل أنت جاهز لتحويل<br>فكرتك إلى واقع؟</h2>
       </div>
-      <a class="button button-primary reveal" href="https://t.me/CnVex" target="_blank" rel="noopener">
+      <a class="button button-primary reveal" href="https://t.me/CnVex">
         ابدأ الآن
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
       </a>
@@ -247,8 +325,8 @@
       </div>
       <div class="footer-col">
         <h3>تواصل معنا</h3>
-        <a href="https://t.me/CnVex" target="_blank" rel="noopener" aria-label="حساب CnVex على تيليجرام">Telegram: @CnVex</a>
-        <a href="https://t.me/CnVexextra" target="_blank" rel="noopener" aria-label="قناة CnVex على تيليجرام">Channel: @CnVexextra</a>
+        <a href="https://t.me/CnVex" aria-label="حساب CnVex على تيليجرام">Telegram: @CnVex</a>
+        <a href="https://t.me/CnVexextra" aria-label="قناة CnVex على تيليجرام">Channel: @CnVexextra</a>
       </div>
     </div>
     <div class="container footer-bottom">
